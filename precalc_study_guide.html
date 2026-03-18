@@ -1,0 +1,1620 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pre-Calculus & Algebra — Engineering Study Guide</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0e17;
+    --surface: #111827;
+    --surface2: #1a2235;
+    --border: #1e2d45;
+    --accent: #00e5ff;
+    --accent2: #ff6b35;
+    --accent3: #7c3aed;
+    --green: #22d3a0;
+    --yellow: #fbbf24;
+    --text: #e2e8f0;
+    --muted: #64748b;
+    --tag-bg: rgba(0,229,255,0.08);
+  }
+
+  * { margin:0; padding:0; box-sizing:border-box; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* ── SIDEBAR ── */
+  #sidebar {
+    position: fixed;
+    top: 0; left: 0;
+    width: 260px; height: 100vh;
+    background: var(--surface);
+    border-right: 1px solid var(--border);
+    overflow-y: auto;
+    z-index: 100;
+    padding-bottom: 40px;
+  }
+  #sidebar::-webkit-scrollbar { width: 4px; }
+  #sidebar::-webkit-scrollbar-thumb { background: var(--border); border-radius: 2px; }
+
+  .sidebar-logo {
+    padding: 24px 20px 16px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 12px;
+  }
+  .sidebar-logo h1 {
+    font-family: 'Syne', sans-serif;
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+  .sidebar-logo p { font-size: 11px; color: var(--muted); margin-top: 3px; }
+
+  .nav-section {
+    padding: 6px 14px 2px;
+    font-size: 9px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--muted);
+    font-family: 'Space Mono', monospace;
+  }
+  .nav-item {
+    display: block;
+    padding: 7px 20px;
+    font-size: 12.5px;
+    color: var(--muted);
+    text-decoration: none;
+    transition: all .2s;
+    border-left: 2px solid transparent;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .nav-item:hover, .nav-item.active {
+    color: var(--accent);
+    border-left-color: var(--accent);
+    background: rgba(0,229,255,0.04);
+  }
+  .nav-item.tier-high { border-left-color: var(--accent2) !important; }
+  .nav-item.tier-high:hover { color: var(--accent2); background: rgba(255,107,53,0.04); }
+
+  /* ── MAIN ── */
+  #main {
+    margin-left: 260px;
+    padding: 0 48px 80px;
+    max-width: 1100px;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    padding: 60px 0 40px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 48px;
+    position: relative;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -40px; right: -60px;
+    width: 400px; height: 400px;
+    background: radial-gradient(circle, rgba(0,229,255,0.04) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero-badge {
+    display: inline-block;
+    padding: 4px 12px;
+    background: var(--tag-bg);
+    border: 1px solid rgba(0,229,255,0.2);
+    border-radius: 20px;
+    font-size: 11px;
+    color: var(--accent);
+    font-family: 'Space Mono', monospace;
+    letter-spacing: 0.08em;
+    margin-bottom: 16px;
+  }
+  .hero h1 {
+    font-family: 'Syne', sans-serif;
+    font-size: 44px;
+    font-weight: 800;
+    line-height: 1.1;
+    margin-bottom: 16px;
+  }
+  .hero h1 span { color: var(--accent); }
+  .hero p { font-size: 16px; color: var(--muted); max-width: 600px; }
+
+  .tier-badges { display: flex; gap: 12px; margin-top: 24px; flex-wrap: wrap; }
+  .tier-badge {
+    padding: 6px 16px;
+    border-radius: 6px;
+    font-size: 11px;
+    font-family: 'Space Mono', monospace;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+  }
+  .tier-foundation { background: rgba(34,211,160,0.12); color: var(--green); border: 1px solid rgba(34,211,160,0.25); }
+  .tier-high-imp { background: rgba(255,107,53,0.12); color: var(--accent2); border: 1px solid rgba(255,107,53,0.25); }
+  .tier-advanced { background: rgba(124,58,237,0.12); color: #a78bfa; border: 1px solid rgba(124,58,237,0.25); }
+
+  /* ── SECTION ── */
+  .section {
+    margin-bottom: 72px;
+    scroll-margin-top: 24px;
+  }
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 28px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--border);
+  }
+  .section-num {
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    color: var(--muted);
+    min-width: 32px;
+  }
+  .section-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 26px;
+    font-weight: 700;
+  }
+  .section-tag {
+    margin-left: auto;
+    padding: 4px 10px;
+    border-radius: 4px;
+    font-size: 10px;
+    font-family: 'Space Mono', monospace;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+
+  /* ── CONCEPT CARD ── */
+  .concept-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 28px;
+    margin-bottom: 24px;
+    transition: border-color .2s;
+  }
+  .concept-card:hover { border-color: rgba(0,229,255,0.3); }
+  .concept-card h3 {
+    font-family: 'Syne', sans-serif;
+    font-size: 17px;
+    font-weight: 700;
+    margin-bottom: 10px;
+    color: var(--accent);
+  }
+  .concept-card h4 {
+    font-family: 'Syne', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    margin: 18px 0 8px;
+    color: var(--yellow);
+  }
+
+  /* ── FORMULA BOX ── */
+  .formula {
+    background: rgba(0,0,0,0.4);
+    border: 1px solid rgba(0,229,255,0.15);
+    border-left: 3px solid var(--accent);
+    border-radius: 6px;
+    padding: 14px 18px;
+    margin: 12px 0;
+    font-family: 'Space Mono', monospace;
+    font-size: 13px;
+    color: var(--accent);
+    overflow-x: auto;
+  }
+
+  /* ── STEP BOX ── */
+  .steps { counter-reset: step; margin: 12px 0; }
+  .step {
+    counter-increment: step;
+    display: flex;
+    gap: 14px;
+    margin-bottom: 12px;
+    align-items: flex-start;
+  }
+  .step::before {
+    content: counter(step);
+    min-width: 26px; height: 26px;
+    background: var(--accent);
+    color: #000;
+    border-radius: 50%;
+    font-size: 11px;
+    font-weight: 700;
+    font-family: 'Space Mono', monospace;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  /* ── EXAMPLE BOX ── */
+  .example {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 20px 24px;
+    margin: 16px 0;
+  }
+  .example-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    color: var(--accent2);
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+  .example p { margin: 6px 0; }
+  .example-answer {
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px solid var(--border);
+    color: var(--green);
+    font-family: 'Space Mono', monospace;
+    font-size: 13px;
+  }
+
+  /* ── GRAPH CANVAS ── */
+  .graph-wrap {
+    background: rgba(0,0,0,0.3);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 16px;
+    margin: 16px 0;
+    text-align: center;
+  }
+  canvas { max-width: 100%; }
+  .graph-caption {
+    font-size: 11px;
+    color: var(--muted);
+    margin-top: 8px;
+    font-family: 'Space Mono', monospace;
+  }
+
+  /* ── QUIZ ── */
+  .quiz-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 24px;
+    margin-bottom: 16px;
+  }
+  .quiz-q {
+    font-weight: 500;
+    margin-bottom: 14px;
+  }
+  .quiz-q span {
+    font-family: 'Space Mono', monospace;
+    color: var(--accent);
+    font-size: 12px;
+    margin-right: 8px;
+  }
+  .quiz-options { display: flex; flex-direction: column; gap: 8px; }
+  .quiz-option {
+    padding: 10px 16px;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all .2s;
+    font-size: 14px;
+  }
+  .quiz-option:hover { border-color: var(--accent); color: var(--accent); }
+  .quiz-option.correct { background: rgba(34,211,160,0.12); border-color: var(--green); color: var(--green); }
+  .quiz-option.wrong { background: rgba(239,68,68,0.1); border-color: #ef4444; color: #ef4444; }
+  .quiz-explain {
+    margin-top: 12px;
+    padding: 12px 16px;
+    background: rgba(0,0,0,0.3);
+    border-left: 3px solid var(--accent);
+    border-radius: 4px;
+    font-size: 13px;
+    color: var(--muted);
+    display: none;
+  }
+
+  /* ── FLASHCARD ── */
+  .flashcard-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px,1fr)); gap: 16px; margin-top: 16px; }
+  .flashcard {
+    height: 160px;
+    perspective: 1000px;
+    cursor: pointer;
+  }
+  .flashcard-inner {
+    position: relative;
+    width: 100%; height: 100%;
+    transition: transform .5s;
+    transform-style: preserve-3d;
+  }
+  .flashcard:hover .flashcard-inner, .flashcard.flipped .flashcard-inner { transform: rotateY(180deg); }
+  .flashcard-front, .flashcard-back {
+    position: absolute; inset: 0;
+    backface-visibility: hidden;
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    padding: 16px;
+    text-align: center;
+  }
+  .flashcard-front {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    font-family: 'Space Mono', monospace;
+    font-size: 13px;
+    color: var(--accent);
+    flex-direction: column;
+    gap: 8px;
+  }
+  .flashcard-front small { font-size: 9px; color: var(--muted); letter-spacing: 0.1em; text-transform: uppercase; }
+  .flashcard-back {
+    background: var(--surface2);
+    border: 1px solid rgba(0,229,255,0.2);
+    transform: rotateY(180deg);
+    font-size: 13px;
+    color: var(--text);
+  }
+
+  /* ── CONCEPT MAP ── */
+  #concept-map-canvas {
+    width: 100%;
+    height: 380px;
+    background: rgba(0,0,0,0.3);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+  }
+
+  /* ── ENGINEERING CALLOUT ── */
+  .eng-callout {
+    background: rgba(124,58,237,0.08);
+    border: 1px solid rgba(124,58,237,0.25);
+    border-radius: 10px;
+    padding: 18px 22px;
+    margin: 16px 0;
+  }
+  .eng-callout-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    color: #a78bfa;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+
+  /* ── WARNING / TIP ── */
+  .tip {
+    background: rgba(251,191,36,0.06);
+    border-left: 3px solid var(--yellow);
+    border-radius: 4px;
+    padding: 12px 16px;
+    margin: 14px 0;
+    font-size: 13.5px;
+    color: var(--text);
+  }
+  .tip strong { color: var(--yellow); }
+
+  /* ── DIFFICULTY BAR ── */
+  .diff-row { display: flex; align-items: center; gap: 10px; margin-bottom: 6px; font-size: 13px; }
+  .diff-bar { height: 6px; background: var(--border); border-radius: 3px; flex: 1; max-width: 120px; overflow: hidden; }
+  .diff-fill { height: 100%; border-radius: 3px; transition: width 1s; }
+
+  /* ── TABLE ── */
+  table { width: 100%; border-collapse: collapse; margin: 16px 0; font-size: 13.5px; }
+  th { background: var(--surface2); color: var(--accent); font-family: 'Space Mono', monospace; font-size: 11px; letter-spacing: 0.08em; padding: 10px 14px; text-align: left; border-bottom: 1px solid var(--border); }
+  td { padding: 9px 14px; border-bottom: 1px solid rgba(30,45,69,0.6); }
+  tr:hover td { background: rgba(0,229,255,0.02); }
+
+  /* ── SUMMARY BOX ── */
+  .summary-box {
+    background: linear-gradient(135deg, rgba(0,229,255,0.04), rgba(124,58,237,0.04));
+    border: 1px solid rgba(0,229,255,0.15);
+    border-radius: 12px;
+    padding: 22px 26px;
+    margin-top: 24px;
+  }
+  .summary-box h4 {
+    font-family: 'Syne', sans-serif;
+    font-size: 14px;
+    color: var(--accent);
+    margin-bottom: 10px;
+  }
+  .summary-box ul { padding-left: 18px; }
+  .summary-box li { margin: 5px 0; font-size: 13.5px; }
+
+  /* ── PROGRESS ── */
+  #progress-bar {
+    position: fixed;
+    top: 0; left: 0;
+    height: 3px;
+    background: var(--accent);
+    transition: width .1s;
+    z-index: 9999;
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    #sidebar { display: none; }
+    #main { margin-left: 0; padding: 0 20px 60px; }
+  }
+
+  ul.bullet { padding-left: 20px; }
+  ul.bullet li { margin: 5px 0; }
+
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  @media (max-width: 700px) { .two-col { grid-template-columns: 1fr; } }
+
+  .inline-code {
+    background: rgba(0,229,255,0.08);
+    color: var(--accent);
+    font-family: 'Space Mono', monospace;
+    font-size: 12px;
+    padding: 1px 6px;
+    border-radius: 3px;
+  }
+
+  hr.divider { border: none; border-top: 1px solid var(--border); margin: 32px 0; }
+
+</style>
+</head>
+<body>
+
+<div id="progress-bar"></div>
+
+<!-- SIDEBAR -->
+<nav id="sidebar">
+  <div class="sidebar-logo">
+    <h1>Pre-Calc & Algebra</h1>
+    <p>Mechanical Engineering Track</p>
+  </div>
+  <div class="nav-section">Foundation</div>
+  <a class="nav-item" href="#foundation">Basic Algebra</a>
+  <a class="nav-item" href="#linear">Linear Equations</a>
+  <a class="nav-item" href="#polynomials">Polynomials & Factoring</a>
+  <a class="nav-item" href="#functions">Functions</a>
+  <div class="nav-section">High Importance</div>
+  <a class="nav-item tier-high" href="#quadratics">Quadratic Equations</a>
+  <a class="nav-item tier-high" href="#rational">Rational Expressions</a>
+  <a class="nav-item tier-high" href="#radicals">Radicals & Complex Nos.</a>
+  <a class="nav-item tier-high" href="#explog">Exponents & Logarithms</a>
+  <div class="nav-section">Applications</div>
+  <a class="nav-item" href="#wordproblems">Word Problems & Modeling</a>
+  <a class="nav-item" href="#analytic">Analytic Geometry</a>
+  <div class="nav-section">Advanced</div>
+  <a class="nav-item" href="#matrices">Matrices & Determinants</a>
+  <a class="nav-item" href="#vectors">Vectors</a>
+  <div class="nav-section">Practice</div>
+  <a class="nav-item" href="#quiz">Interactive Quiz</a>
+  <a class="nav-item" href="#flashcards">Flashcards</a>
+  <a class="nav-item" href="#conceptmap">Concept Map</a>
+</nav>
+
+<!-- MAIN -->
+<main id="main">
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-badge">// MECHANICAL ENGINEERING PREP</div>
+    <h1>Pre-Calculus &<br><span>Algebra</span> Mastery</h1>
+    <p>A complete, structured study guide — from foundational algebra to advanced vectors, with engineering applications throughout.</p>
+    <div class="tier-badges">
+      <span class="tier-badge tier-foundation">● Foundation</span>
+      <span class="tier-badge tier-high-imp">● High Importance</span>
+      <span class="tier-badge tier-advanced">● Advanced</span>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════════ -->
+  <!-- 1. FOUNDATION: BASIC ALGEBRA                  -->
+  <!-- ══════════════════════════════════════════════ -->
+  <div class="section" id="foundation">
+    <div class="section-header">
+      <span class="section-num">01</span>
+      <h2 class="section-title">Basic Algebra</h2>
+      <span class="section-tag tier-foundation">Foundation</span>
+    </div>
+
+    <div class="concept-card">
+      <h3>Operations with Real Numbers</h3>
+      <p>Real numbers include all integers, fractions, and irrational numbers (like √2 or π). The number line is our visual model.</p>
+
+      <h4>Order of Operations — PEMDAS</h4>
+      <div class="formula">Parentheses → Exponents → Multiply/Divide (L→R) → Add/Subtract (L→R)</div>
+      <div class="example">
+        <div class="example-label">Example 1 — Evaluate</div>
+        <p>Simplify: <span class="inline-code">3 + 2 × (4² − 6) ÷ 2</span></p>
+        <div class="steps">
+          <div class="step">Exponent first: 4² = 16</div>
+          <div class="step">Inside parentheses: 16 − 6 = 10</div>
+          <div class="step">Division: 10 ÷ 2 = 5</div>
+          <div class="step">Multiplication: 2 × 5 = 10</div>
+          <div class="step">Addition: 3 + 10 = 13</div>
+        </div>
+        <div class="example-answer">Answer: 13</div>
+      </div>
+    </div>
+
+    <div class="concept-card">
+      <h3>Fractions & Exponent Laws</h3>
+      <div class="two-col">
+        <div>
+          <h4>Fraction Operations</h4>
+          <div class="formula">a/b + c/d = (ad + bc) / bd</div>
+          <div class="formula">a/b × c/d = ac / bd</div>
+          <div class="formula">a/b ÷ c/d = a/b × d/c</div>
+        </div>
+        <div>
+          <h4>Exponent Laws</h4>
+          <div class="formula">xᵃ · xᵇ = xᵃ⁺ᵇ</div>
+          <div class="formula">(xᵃ)ᵇ = xᵃᵇ</div>
+          <div class="formula">x⁻ⁿ = 1/xⁿ</div>
+          <div class="formula">x⁰ = 1 (x ≠ 0)</div>
+        </div>
+      </div>
+      <div class="example">
+        <div class="example-label">Example 2 — Exponents</div>
+        <p>Simplify: <span class="inline-code">(2x³y⁻²)² ÷ (4x²y)</span></p>
+        <div class="steps">
+          <div class="step">Expand numerator: 4x⁶y⁻⁴</div>
+          <div class="step">Divide: 4x⁶y⁻⁴ ÷ 4x²y = x⁴y⁻⁵</div>
+          <div class="step">Write without negatives: x⁴/y⁵</div>
+        </div>
+        <div class="example-answer">Answer: x⁴/y⁵</div>
+      </div>
+
+      <div class="eng-callout">
+        <div class="eng-callout-label">⚙ Engineering Application</div>
+        Stress formulas like σ = F/A involve fraction manipulation. Young's modulus E = σ/ε = (F/A)/(ΔL/L) requires comfort with compound fractions.
+      </div>
+    </div>
+
+    <div class="concept-card">
+      <h3>Algebraic Simplification</h3>
+      <p>Combining like terms and distributing are the backbone of all algebraic manipulation.</p>
+      <div class="formula">a(b + c) = ab + ac  &nbsp;←&nbsp; Distributive Property</div>
+      <div class="formula">(a + b)² = a² + 2ab + b²  &nbsp;←&nbsp; Perfect Square Trinomial</div>
+      <div class="formula">(a + b)(a - b) = a² - b²  &nbsp;←&nbsp; Difference of Squares</div>
+
+      <div class="tip"><strong>⚡ Key Pattern:</strong> Difference of squares appears constantly in factoring. Memorize it now — you'll use it in factoring, limits, and trigonometric identities.</div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════════ -->
+  <!-- 2. LINEAR EQUATIONS                           -->
+  <!-- ══════════════════════════════════════════════ -->
+  <div class="section" id="linear">
+    <div class="section-header">
+      <span class="section-num">02</span>
+      <h2 class="section-title">Linear Equations & Inequalities</h2>
+      <span class="section-tag tier-foundation">Foundation</span>
+    </div>
+
+    <div class="concept-card">
+      <h3>Single-Variable Linear Equations</h3>
+      <p>Goal: isolate the variable using inverse operations.</p>
+      <div class="formula">ax + b = c  →  x = (c − b) / a</div>
+      <div class="example">
+        <div class="example-label">Example 3 — Solve for x</div>
+        <p><span class="inline-code">3(2x − 5) = 4x + 7</span></p>
+        <div class="steps">
+          <div class="step">Distribute: 6x − 15 = 4x + 7</div>
+          <div class="step">Move x terms: 2x − 15 = 7</div>
+          <div class="step">Isolate: 2x = 22 → x = 11</div>
+        </div>
+        <div class="example-answer">Answer: x = 11</div>
+      </div>
+    </div>
+
+    <div class="concept-card">
+      <h3>Systems of Equations</h3>
+      <p>Two equations, two unknowns. Three methods: substitution, elimination, and matrices (later).</p>
+
+      <h4>Substitution Method</h4>
+      <div class="steps">
+        <div class="step">Solve one equation for one variable.</div>
+        <div class="step">Substitute into the other equation.</div>
+        <div class="step">Solve, then back-substitute.</div>
+      </div>
+
+      <h4>Elimination Method</h4>
+      <div class="steps">
+        <div class="step">Multiply equations to make one variable's coefficients equal (or opposite).</div>
+        <div class="step">Add or subtract equations to eliminate that variable.</div>
+        <div class="step">Solve, then back-substitute.</div>
+      </div>
+
+      <div class="example">
+        <div class="example-label">Example 4 — System of Equations</div>
+        <p>Solve: <span class="inline-code">2x + 3y = 12</span> and <span class="inline-code">4x − y = 2</span></p>
+        <div class="steps">
+          <div class="step">From eq2: y = 4x − 2</div>
+          <div class="step">Substitute: 2x + 3(4x − 2) = 12 → 14x − 6 = 12 → x = 9/7</div>
+          <div class="step">y = 4(9/7) − 2 = 22/7</div>
+        </div>
+        <div class="example-answer">Answer: x = 9/7, y = 22/7</div>
+      </div>
+
+      <div class="eng-callout">
+        <div class="eng-callout-label">⚙ Engineering Application</div>
+        Static equilibrium problems — ΣFx = 0, ΣFy = 0, ΣM = 0 — directly create systems of linear equations. Solving for unknown reaction forces is foundational to statics.
+      </div>
+    </div>
+
+    <div class="concept-card">
+      <h3>Inequalities & Interval Notation</h3>
+      <table>
+        <tr><th>Inequality</th><th>Interval</th><th>Graph</th></tr>
+        <tr><td>x > a</td><td>(a, ∞)</td><td>Open circle at a, arrow right</td></tr>
+        <tr><td>x ≥ a</td><td>[a, ∞)</td><td>Closed circle at a, arrow right</td></tr>
+        <tr><td>a &lt; x &lt; b</td><td>(a, b)</td><td>Open circles at both</td></tr>
+        <tr><td>a ≤ x ≤ b</td><td>[a, b]</td><td>Closed circles at both</td></tr>
+      </table>
+      <div class="tip"><strong>⚡ Rule:</strong> When multiplying or dividing by a negative number, FLIP the inequality sign.</div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════════ -->
+  <!-- 3. POLYNOMIALS                                -->
+  <!-- ══════════════════════════════════════════════ -->
+  <div class="section" id="polynomials">
+    <div class="section-header">
+      <span class="section-num">03</span>
+      <h2 class="section-title">Polynomials & Factoring</h2>
+      <span class="section-tag tier-foundation">Foundation — CRITICAL</span>
+    </div>
+
+    <div class="concept-card">
+      <h3>Why Factoring is Everything</h3>
+      <p>Factoring is how we solve equations, simplify expressions, find zeros of functions, and decompose fractions for integration later in calculus. It appears in virtually every topic that follows.</p>
+
+      <h4>Factoring Patterns — Master These</h4>
+      <div class="formula">GCF first: 6x² + 9x = 3x(2x + 3)</div>
+      <div class="formula">Difference of Squares: a² − b² = (a+b)(a−b)</div>
+      <div class="formula">Perfect Square: a² + 2ab + b² = (a+b)²</div>
+      <div class="formula">Sum of Cubes: a³ + b³ = (a+b)(a²−ab+b²)</div>
+      <div class="formula">Difference of Cubes: a³ − b³ = (a−b)(a²+ab+b²)</div>
+
+      <h4>Factoring Trinomials: ax² + bx + c</h4>
+      <div class="steps">
+        <div class="step">Find two numbers that multiply to <strong>a·c</strong> and add to <strong>b</strong>.</div>
+        <div class="step">Split the middle term using those numbers.</div>
+        <div class="step">Factor by grouping.</div>
+      </div>
+
+      <div class="example">
+        <div class="example-label">Example 5 — Factor Completely</div>
+        <p><span class="inline-code">6x² + 7x − 3</span></p>
+        <div class="steps">
+          <div class="step">a·c = 6·(−3) = −18. Need two numbers: product −18, sum +7 → 9 and −2</div>
+          <div class="step">Rewrite: 6x² + 9x − 2x − 3</div>
+          <div class="step">Group: 3x(2x + 3) − 1(2x + 3) = (3x − 1)(2x + 3)</div>
+        </div>
+        <div class="example-answer">Answer: (3x − 1)(2x + 3)</div>
+      </div>
+    </div>
+
+    <div class="concept-card">
+      <h3>Remainder & Factor Theorem</h3>
+      <div class="formula">Remainder Theorem: p(a) = remainder when p(x) ÷ (x − a)</div>
+      <div class="formula">Factor Theorem: (x − a) is a factor of p(x) ⟺ p(a) = 0</div>
+
+      <div class="example">
+        <div class="example-label">Example 6 — Factor Theorem</div>
+        <p>Is (x − 2) a factor of <span class="inline-code">x³ − 3x² + 4</span>?</p>
+        <div class="steps">
+          <div class="step">Evaluate p(2) = 8 − 12 + 4 = 0 ✓</div>
+          <div class="step">Since p(2) = 0, yes — (x − 2) is a factor.</div>
+          <div class="step">Perform synthetic or polynomial division to find remaining factors.</div>
+        </div>
+        <div class="example-answer">p(x) = (x − 2)(x² − x − 2) = (x − 2)(x − 2)(x + 1)</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════════ -->
+  <!-- 4. FUNCTIONS                                  -->
+  <!-- ══════════════════════════════════════════════ -->
+  <div class="section" id="functions">
+    <div class="section-header">
+      <span class="section-num">04</span>
+      <h2 class="section-title">Functions</h2>
+      <span class="section-tag tier-foundation">Foundation</span>
+    </div>
+
+    <div class="concept-card">
+      <h3>Function Notation & Concepts</h3>
+      <p>A function maps every input (x) to exactly one output f(x). Think of it as a machine: put x in, get f(x) out.</p>
+      <div class="formula">f(x) = expression in x &nbsp;←&nbsp; f is the function name, x is the input</div>
+
+      <h4>Composition</h4>
+      <div class="formula">(f ∘ g)(x) = f(g(x))  ←  Apply g first, then f</div>
+
+      <h4>Domain & Range</h4>
+      <p>Domain = all valid inputs (x-values). Common restrictions:</p>
+      <ul class="bullet">
+        <li>No division by zero: denominator ≠ 0</li>
+        <li>No even roots of negatives: expression under √ ≥ 0</li>
+        <li>Logarithm argument must be positive</li>
+      </ul>
+
+      <div class="graph-wrap">
+        <canvas id="graphFunctions" width="520" height="240"></canvas>
+        <div class="graph-caption">Basic function families: linear (blue), quadratic (orange), absolute value (green)</div>
+      </div>
+
+      <div class="eng-callout">
+        <div class="eng-callout-label">⚙ Engineering Application</div>
+        In mechanical engineering, position s(t), velocity v(t), and acceleration a(t) are all functions of time. The domain is often restricted to t ≥ 0 (time can't be negative).
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════════ -->
+  <!-- 5. QUADRATICS  — HIGH IMPORTANCE             -->
+  <!-- ══════════════════════════════════════════════ -->
+  <div class="section" id="quadratics">
+    <div class="section-header">
+      <span class="section-num">05</span>
+      <h2 class="section-title">Quadratic Equations</h2>
+      <span class="section-tag tier-high-imp">High Importance</span>
+    </div>
+
+    <div class="concept-card">
+      <h3>Three Methods for Solving</h3>
+
+      <h4>Method 1 — Factoring</h4>
+      <div class="formula">ax² + bx + c = 0  →  factor  →  set each factor = 0</div>
+
+      <h4>Method 2 — Completing the Square</h4>
+      <div class="steps">
+        <div class="step">Move constant: x² + bx = −c (make leading coeff = 1)</div>
+        <div class="step">Add (b/2)² to both sides</div>
+        <div class="step">Factor left side as perfect square: (x + b/2)²</div>
+        <div class="step">Take square roots of both sides</div>
+      </div>
+
+      <h4>Method 3 — Quadratic Formula</h4>
+      <div class="formula">x = (−b ± √(b² − 4ac)) / 2a</div>
+
+      <div class="tip"><strong>⚡ Discriminant:</strong> b² − 4ac &gt; 0 → two real roots | = 0 → one real root | &lt; 0 → two complex roots</div>
+
+      <div class="example">
+        <div class="example-label">Example 7 — Quadratic Formula</div>
+        <p>Solve: <span class="inline-code">2x² − 3x − 5 = 0</span></p>
+        <div class="steps">
+          <div class="step">a=2, b=−3, c=−5. Discriminant: (−3)²−4(2)(−5) = 9+40 = 49</div>
+          <div class="step">x = (3 ± √49) / 4 = (3 ± 7) / 4</div>
+          <div class="step">x₁ = 10/4 = 5/2 &nbsp;and&nbsp; x₂ = −4/4 = −1</div>
+        </div>
+        <div class="example-answer">Answer: x = 5/2 or x = −1</div>
+      </div>
+
+      <div class="graph-wrap">
+        <canvas id="graphParabola" width="520" height="260"></canvas>
+        <div class="graph-caption">y = 2x² − 3x − 5 showing roots at x = −1 and x = 5/2, vertex at (3/4, −49/8)</div>
+      </div>
+    </div>
+
+    <div class="concept-card">
+      <h3>Parabola Anatomy</h3>
+      <div class="formula">Vertex form: y = a(x − h)² + k  ←  vertex at (h, k)</div>
+      <table>
+        <tr><th>Feature</th><th>Formula</th><th>Meaning</th></tr>
+        <tr><td>Vertex x-coord</td><td>x = −b/(2a)</td><td>Axis of symmetry</td></tr>
+        <tr><td>Opens up/down</td><td>a &gt; 0 / a &lt; 0</td><td>Min or max</td></tr>
+        <tr><td>y-intercept</td><td>Set x = 0: y = c</td><td>Where it crosses y-axis</td></tr>
+      </table>
+      <div class="eng-callout">
+        <div class="eng-callout-label">⚙ Engineering Application</div>
+        Projectile motion: h(t) = −4.9t² + v₀t + h₀ is a downward parabola. Finding zeros gives the time of landing; the vertex gives maximum height. This is used in ballistics and mechanical launch calculations.
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════════ -->
+  <!-- 6. RATIONAL EXPRESSIONS                       -->
+  <!-- ══════════════════════════════════════════════ -->
+  <div class="section" id="rational">
+    <div class="section-header">
+      <span class="section-num">06</span>
+      <h2 class="section-title">Rational Expressions</h2>
+      <span class="section-tag tier-high-imp">High Importance</span>
+    </div>
+
+    <div class="concept-card">
+      <h3>Simplifying Rational Expressions</h3>
+      <p>A rational expression is a fraction where numerator and/or denominator are polynomials. Simplify by factoring and cancelling common factors.</p>
+      <div class="example">
+        <div class="example-label">Example 8 — Simplify</div>
+        <p><span class="inline-code">(x² − 4) / (x² + x − 6)</span></p>
+        <div class="steps">
+          <div class="step">Factor numerator: x² − 4 = (x+2)(x−2)</div>
+          <div class="step">Factor denominator: x² + x − 6 = (x+3)(x−2)</div>
+          <div class="step">Cancel (x−2): result = (x+2)/(x+3)</div>
+        </div>
+        <div class="example-answer">Answer: (x+2)/(x+3), where x ≠ 2 and x ≠ −3</div>
+      </div>
+      <div class="tip"><strong>⚡ Domain Alert:</strong> Always note excluded values — they become vertical asymptotes or holes when graphing.</div>
+    </div>
+
+    <div class="concept-card">
+      <h3>Partial Fraction Decomposition</h3>
+      <p>Breaking a complex fraction into simpler pieces. This is used directly in calculus integration.</p>
+      <div class="formula">A/(x+a) + B/(x+b)  →  combine  →  complex fraction<br>Reverse: decompose complex fraction into simple pieces</div>
+
+      <div class="example">
+        <div class="example-label">Example 9 — Partial Fractions</div>
+        <p>Decompose: <span class="inline-code">(3x + 5) / ((x+1)(x+2))</span></p>
+        <div class="steps">
+          <div class="step">Set up: A/(x+1) + B/(x+2)</div>
+          <div class="step">Multiply through: 3x + 5 = A(x+2) + B(x+1)</div>
+          <div class="step">x = −1: 2 = A(1) → A = 2</div>
+          <div class="step">x = −2: −1 = B(−1) → B = 1</div>
+        </div>
+        <div class="example-answer">Answer: 2/(x+1) + 1/(x+2)</div>
+      </div>
+      <div class="eng-callout">
+        <div class="eng-callout-label">⚙ Engineering Application</div>
+        Laplace transforms in control systems and vibration analysis require decomposing rational functions. This exact technique is used to convert transfer functions back to time domain solutions.
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════════ -->
+  <!-- 7. RADICALS & COMPLEX NUMBERS                 -->
+  <!-- ══════════════════════════════════════════════ -->
+  <div class="section" id="radicals">
+    <div class="section-header">
+      <span class="section-num">07</span>
+      <h2 class="section-title">Radicals & Complex Numbers</h2>
+      <span class="section-tag tier-high-imp">High Importance</span>
+    </div>
+
+    <div class="concept-card">
+      <h3>Simplifying Radicals</h3>
+      <div class="formula">√(ab) = √a · √b &nbsp;&nbsp; √(a/b) = √a / √b</div>
+      <div class="formula">ⁿ√(xᵐ) = x^(m/n)  ←  Connecting radicals to fractional exponents</div>
+      <div class="example">
+        <div class="example-label">Example 10 — Simplify Radical</div>
+        <p><span class="inline-code">√(72x³y⁵)</span></p>
+        <div class="steps">
+          <div class="step">Factor: √(36 · 2 · x² · x · y⁴ · y)</div>
+          <div class="step">Extract perfect squares: 6xy²√(2xy)</div>
+        </div>
+        <div class="example-answer">Answer: 6xy²√(2xy)</div>
+      </div>
+    </div>
+
+    <div class="concept-card">
+      <h3>Complex Numbers</h3>
+      <p>The imaginary unit <span class="inline-code">i = √(−1)</span>. Complex numbers have the form <span class="inline-code">a + bi</span>.</p>
+
+      <h4>Powers of i — Cycle of 4</h4>
+      <div class="formula">i¹ = i &nbsp;|&nbsp; i² = −1 &nbsp;|&nbsp; i³ = −i &nbsp;|&nbsp; i⁴ = 1  (then repeats)</div>
+
+      <h4>Complex Arithmetic</h4>
+      <div class="formula">Add: (a+bi) + (c+di) = (a+c) + (b+d)i</div>
+      <div class="formula">Multiply: (a+bi)(c+di) = (ac−bd) + (ad+bc)i</div>
+      <div class="formula">Divide: multiply by conjugate (a−bi)/(a−bi)</div>
+
+      <div class="eng-callout">
+        <div class="eng-callout-label">⚙ Engineering Application</div>
+        AC circuits use impedance Z = R + jX (engineers use j instead of i). Vibrations with complex eigenvalues represent oscillatory behavior — the imaginary part gives oscillation frequency.
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════════ -->
+  <!-- 8. EXPONENTS & LOGARITHMS                    -->
+  <!-- ══════════════════════════════════════════════ -->
+  <div class="section" id="explog">
+    <div class="section-header">
+      <span class="section-num">08</span>
+      <h2 class="section-title">Exponents & Logarithms</h2>
+      <span class="section-tag tier-high-imp">High Importance</span>
+    </div>
+
+    <div class="concept-card">
+      <h3>The Relationship Between exp and log</h3>
+      <p>Logarithm is the inverse of exponentiation. If bˣ = y, then log_b(y) = x.</p>
+      <div class="formula">log_b(b) = 1 &nbsp;&nbsp; log_b(1) = 0 &nbsp;&nbsp; b^(log_b(x)) = x</div>
+
+      <h4>Log Laws</h4>
+      <table>
+        <tr><th>Law</th><th>Formula</th></tr>
+        <tr><td>Product</td><td>log(mn) = log(m) + log(n)</td></tr>
+        <tr><td>Quotient</td><td>log(m/n) = log(m) − log(n)</td></tr>
+        <tr><td>Power</td><td>log(mⁿ) = n·log(m)</td></tr>
+        <tr><td>Change of Base</td><td>log_b(x) = ln(x)/ln(b)</td></tr>
+      </table>
+
+      <div class="example">
+        <div class="example-label">Example 11 — Solve Exponential Equation</div>
+        <p>Solve: <span class="inline-code">3^(2x+1) = 81</span></p>
+        <div class="steps">
+          <div class="step">Write 81 as a power of 3: 81 = 3⁴</div>
+          <div class="step">Set exponents equal: 2x + 1 = 4</div>
+          <div class="step">Solve: x = 3/2</div>
+        </div>
+        <div class="example-answer">Answer: x = 3/2</div>
+      </div>
+
+      <div class="example">
+        <div class="example-label">Example 12 — Solve Log Equation</div>
+        <p>Solve: <span class="inline-code">log₂(x) + log₂(x−2) = 3</span></p>
+        <div class="steps">
+          <div class="step">Combine: log₂(x(x−2)) = 3</div>
+          <div class="step">Rewrite: x(x−2) = 2³ = 8</div>
+          <div class="step">x² − 2x − 8 = 0 → (x−4)(x+2) = 0</div>
+          <div class="step">x = 4 or x = −2. Check domain: x > 0 and x > 2, so x = −2 rejected.</div>
+        </div>
+        <div class="example-answer">Answer: x = 4</div>
+      </div>
+
+      <div class="graph-wrap">
+        <canvas id="graphExpLog" width="520" height="240"></canvas>
+        <div class="graph-caption">y = eˣ (blue) and y = ln(x) (orange) — mirror images across y = x</div>
+      </div>
+
+      <div class="eng-callout">
+        <div class="eng-callout-label">⚙ Engineering Application</div>
+        Exponential decay is everywhere: radioactive material, capacitor discharge (V = V₀e^(−t/RC)), damped vibrations (A = A₀e^(−βt)). Log scales appear in decibel (dB) measurements and Richter scale.
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════════ -->
+  <!-- 9. WORD PROBLEMS & MODELING                  -->
+  <!-- ══════════════════════════════════════════════ -->
+  <div class="section" id="wordproblems">
+    <div class="section-header">
+      <span class="section-num">09</span>
+      <h2 class="section-title">Word Problems & Modeling</h2>
+      <span class="section-tag" style="background:rgba(34,211,160,0.1);color:var(--green);border:1px solid rgba(34,211,160,0.2)">Applications</span>
+    </div>
+
+    <div class="concept-card">
+      <h3>Translation Strategy</h3>
+      <div class="steps">
+        <div class="step">Read carefully. Identify what's unknown — assign variable names.</div>
+        <div class="step">Identify relationships (rates, ratios, totals) and write equations.</div>
+        <div class="step">Solve the system of equations.</div>
+        <div class="step">Check: Does the answer make physical sense?</div>
+      </div>
+
+      <h4>Common Word Problem Keywords</h4>
+      <table>
+        <tr><th>Keyword</th><th>Math Operation</th></tr>
+        <tr><td>"is", "equals", "the result is"</td><td>=</td></tr>
+        <tr><td>"of" (with fractions/percent)</td><td>×</td></tr>
+        <tr><td>"per", "for each"</td><td>÷ or rate as coefficient</td></tr>
+        <tr><td>"more than", "increased by"</td><td>+</td></tr>
+        <tr><td>"varies directly"</td><td>y = kx</td></tr>
+        <tr><td>"varies inversely"</td><td>y = k/x</td></tr>
+      </table>
+
+      <div class="example">
+        <div class="example-label">Example 13 — Rate Problem</div>
+        <p>A pump fills a tank in 4 hours. A second pump fills it in 6 hours. How long when both work together?</p>
+        <div class="steps">
+          <div class="step">Rates: Pump A = 1/4 tank/hr, Pump B = 1/6 tank/hr</div>
+          <div class="step">Combined rate: 1/4 + 1/6 = 3/12 + 2/12 = 5/12 tank/hr</div>
+          <div class="step">Time = 1 ÷ (5/12) = 12/5 = 2.4 hours</div>
+        </div>
+        <div class="example-answer">Answer: 2 hours 24 minutes</div>
+      </div>
+
+      <div class="example">
+        <div class="example-label">Example 14 — Direct/Inverse Variation</div>
+        <p>The force F on a beam varies inversely as length L. If F = 80 N when L = 3 m, find F when L = 5 m.</p>
+        <div class="steps">
+          <div class="step">F = k/L. Substitute: 80 = k/3 → k = 240</div>
+          <div class="step">F = 240/5 = 48 N</div>
+        </div>
+        <div class="example-answer">Answer: F = 48 N</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════════ -->
+  <!-- 10. ANALYTIC GEOMETRY                         -->
+  <!-- ══════════════════════════════════════════════ -->
+  <div class="section" id="analytic">
+    <div class="section-header">
+      <span class="section-num">10</span>
+      <h2 class="section-title">Analytic Geometry</h2>
+      <span class="section-tag" style="background:rgba(34,211,160,0.1);color:var(--green);border:1px solid rgba(34,211,160,0.2)">Applications</span>
+    </div>
+
+    <div class="concept-card">
+      <h3>Conic Sections</h3>
+      <p>Conic sections are curves formed by slicing a cone. They appear in orbits, reflectors, antennas, and gears.</p>
+
+      <div class="graph-wrap">
+        <canvas id="graphConics" width="520" height="280"></canvas>
+        <div class="graph-caption">Circle (cyan), Ellipse (orange), Parabola (green) — all conic sections</div>
+      </div>
+
+      <table>
+        <tr><th>Conic</th><th>Standard Form</th><th>Key Features</th></tr>
+        <tr><td>Circle</td><td>(x−h)² + (y−k)² = r²</td><td>Center (h,k), radius r</td></tr>
+        <tr><td>Ellipse</td><td>(x−h)²/a² + (y−k)²/b² = 1</td><td>Two foci, major axis = 2a</td></tr>
+        <tr><td>Parabola</td><td>y = a(x−h)² + k</td><td>Vertex, axis of symmetry</td></tr>
+        <tr><td>Hyperbola</td><td>(x−h)²/a² − (y−k)²/b² = 1</td><td>Two branches, asymptotes</td></tr>
+      </table>
+
+      <div class="eng-callout">
+        <div class="eng-callout-label">⚙ Engineering Applications</div>
+        • Satellite dish reflectors have parabolic cross-sections (all parallel rays focus to one point)<br>
+        • Planetary orbits are ellipses (Kepler's First Law)<br>
+        • Gear tooth profiles use involute curves derived from circles
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════════ -->
+  <!-- 11. MATRICES                                  -->
+  <!-- ══════════════════════════════════════════════ -->
+  <div class="section" id="matrices">
+    <div class="section-header">
+      <span class="section-num">11</span>
+      <h2 class="section-title">Matrices & Determinants</h2>
+      <span class="section-tag tier-advanced">Advanced</span>
+    </div>
+
+    <div class="concept-card">
+      <h3>Matrix Basics</h3>
+      <p>A matrix is a rectangular array of numbers. An m×n matrix has m rows and n columns.</p>
+
+      <h4>Solving Systems with Matrices — Row Reduction</h4>
+      <div class="steps">
+        <div class="step">Write the augmented matrix [A|b] from the system of equations.</div>
+        <div class="step">Use row operations (swap, scale, add multiples) to get Row Echelon Form.</div>
+        <div class="step">Back-substitute to get solution (Reduced Row Echelon Form).</div>
+      </div>
+
+      <h4>Determinant (2×2)</h4>
+      <div class="formula">det([[a,b],[c,d]]) = ad − bc</div>
+
+      <h4>Cramer's Rule</h4>
+      <div class="formula">For Ax = b: xᵢ = det(Aᵢ) / det(A)  where Aᵢ replaces column i with b</div>
+
+      <div class="eng-callout">
+        <div class="eng-callout-label">⚙ Engineering Application</div>
+        FEM (Finite Element Method) in structural analysis creates enormous matrix systems [K]{u} = {F}, where K is stiffness, u is displacement, and F is force. Solving this matrix equation is the core computation.
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════════ -->
+  <!-- 12. VECTORS                                   -->
+  <!-- ══════════════════════════════════════════════ -->
+  <div class="section" id="vectors">
+    <div class="section-header">
+      <span class="section-num">12</span>
+      <h2 class="section-title">Vectors</h2>
+      <span class="section-tag tier-advanced">Advanced</span>
+    </div>
+
+    <div class="concept-card">
+      <h3>Vector Fundamentals</h3>
+      <p>A vector has both magnitude (size) and direction. Represented as <strong>v</strong> = ⟨a, b⟩ or aî + bĵ in 2D.</p>
+
+      <div class="two-col">
+        <div>
+          <h4>Magnitude</h4>
+          <div class="formula">|v| = √(a² + b²)</div>
+          <h4>Unit Vector</h4>
+          <div class="formula">û = v / |v|</div>
+        </div>
+        <div>
+          <h4>Dot Product</h4>
+          <div class="formula">u · v = u₁v₁ + u₂v₂</div>
+          <h4>Angle Between Vectors</h4>
+          <div class="formula">cos θ = (u · v) / (|u| |v|)</div>
+        </div>
+      </div>
+
+      <div class="example">
+        <div class="example-label">Example 15 — Force Vectors</div>
+        <p>Forces F₁ = ⟨3, 4⟩ N and F₂ = ⟨−1, 2⟩ N act on a particle. Find the resultant and its magnitude.</p>
+        <div class="steps">
+          <div class="step">Resultant: F₁ + F₂ = ⟨3+(−1), 4+2⟩ = ⟨2, 6⟩ N</div>
+          <div class="step">Magnitude: |F| = √(4 + 36) = √40 = 2√10 ≈ 6.32 N</div>
+        </div>
+        <div class="example-answer">Resultant = ⟨2, 6⟩ N, |F| = 2√10 N</div>
+      </div>
+
+      <div class="eng-callout">
+        <div class="eng-callout-label">⚙ Engineering Application</div>
+        Statics: every force has vector components. Free body diagrams decompose forces into x-y (or x-y-z) components. The dot product gives work done: W = F · d. The cross product gives torque: τ = r × F.
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════════ -->
+  <!-- QUIZ                                          -->
+  <!-- ══════════════════════════════════════════════ -->
+  <div class="section" id="quiz">
+    <div class="section-header">
+      <span class="section-num">Q</span>
+      <h2 class="section-title">Interactive Quiz</h2>
+      <span class="section-tag" style="background:rgba(251,191,36,0.08);color:var(--yellow);border:1px solid rgba(251,191,36,0.2)">Practice</span>
+    </div>
+
+    <p style="color:var(--muted);margin-bottom:24px">Click an answer to check it. Questions progress from easy to challenging.</p>
+    <div id="quiz-container"></div>
+    <div id="quiz-score" style="display:none;margin-top:20px;padding:20px 24px;background:var(--surface);border:1px solid var(--border);border-radius:12px;font-family:'Space Mono',monospace;color:var(--accent)"></div>
+  </div>
+
+  <!-- ══════════════════════════════════════════════ -->
+  <!-- FLASHCARDS                                    -->
+  <!-- ══════════════════════════════════════════════ -->
+  <div class="section" id="flashcards">
+    <div class="section-header">
+      <span class="section-num">F</span>
+      <h2 class="section-title">Flashcards</h2>
+      <span class="section-tag" style="background:rgba(251,191,36,0.08);color:var(--yellow);border:1px solid rgba(251,191,36,0.2)">Practice</span>
+    </div>
+    <p style="color:var(--muted);margin-bottom:4px">Hover (or click on mobile) to flip each card.</p>
+    <div class="flashcard-grid" id="flashcard-grid"></div>
+  </div>
+
+  <!-- ══════════════════════════════════════════════ -->
+  <!-- CONCEPT MAP                                   -->
+  <!-- ══════════════════════════════════════════════ -->
+  <div class="section" id="conceptmap">
+    <div class="section-header">
+      <span class="section-num">M</span>
+      <h2 class="section-title">Concept Map</h2>
+      <span class="section-tag" style="background:rgba(0,229,255,0.08);color:var(--accent);border:1px solid rgba(0,229,255,0.2)">Overview</span>
+    </div>
+    <p style="color:var(--muted);margin-bottom:16px">Visual overview of how topics connect. Foundation → High Importance → Applications → Calculus.</p>
+    <canvas id="concept-map-canvas"></canvas>
+  </div>
+
+</main>
+
+<script>
+// ─────────────────────────────────────────────
+// PROGRESS BAR
+// ─────────────────────────────────────────────
+window.addEventListener('scroll', () => {
+  const el = document.getElementById('progress-bar');
+  const totalH = document.documentElement.scrollHeight - window.innerHeight;
+  const pct = Math.min(100, (window.scrollY / totalH) * 100);
+  el.style.width = pct + '%';
+});
+
+// ─────────────────────────────────────────────
+// ACTIVE NAV
+// ─────────────────────────────────────────────
+const sections = document.querySelectorAll('.section');
+const navItems = document.querySelectorAll('.nav-item');
+window.addEventListener('scroll', () => {
+  let current = '';
+  sections.forEach(s => { if (window.scrollY >= s.offsetTop - 80) current = s.id; });
+  navItems.forEach(n => {
+    n.classList.remove('active');
+    if (n.getAttribute('href') === '#' + current) n.classList.add('active');
+  });
+});
+
+// ─────────────────────────────────────────────
+// GRAPH: Basic Functions
+// ─────────────────────────────────────────────
+function drawFunctions() {
+  const canvas = document.getElementById('graphFunctions');
+  if (!canvas) return;
+  const ctx = canvas.getContext('2d');
+  const W = canvas.width, H = canvas.height;
+  const cx = W/2, cy = H/2, scale = 30;
+
+  ctx.clearRect(0,0,W,H);
+  ctx.fillStyle = 'rgba(0,0,0,0)';
+
+  // Grid
+  ctx.strokeStyle = '#1e2d45';
+  ctx.lineWidth = 1;
+  for (let i = -8; i <= 8; i++) {
+    ctx.beginPath(); ctx.moveTo(cx+i*scale,0); ctx.lineTo(cx+i*scale,H); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(0,cy+i*scale); ctx.lineTo(W,cy+i*scale); ctx.stroke();
+  }
+  // Axes
+  ctx.strokeStyle = '#64748b'; ctx.lineWidth = 1.5;
+  ctx.beginPath(); ctx.moveTo(0,cy); ctx.lineTo(W,cy); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(cx,0); ctx.lineTo(cx,H); ctx.stroke();
+  // Axis labels
+  ctx.fillStyle = '#64748b'; ctx.font = '10px Space Mono';
+  for (let i = -7; i <= 7; i++) {
+    if (i !== 0) {
+      ctx.fillText(i, cx+i*scale-4, cy+14);
+      ctx.fillText(-i, cx+6, cy+i*scale+4);
+    }
+  }
+
+  function plot(fn, color) {
+    ctx.strokeStyle = color; ctx.lineWidth = 2.2;
+    ctx.beginPath();
+    let first = true;
+    for (let px = 0; px < W; px++) {
+      const x = (px - cx) / scale;
+      const y = fn(x);
+      const py = cy - y * scale;
+      if (Math.abs(py) < H*2) {
+        if (first) { ctx.moveTo(px, py); first = false; } else ctx.lineTo(px, py);
+      } else first = true;
+    }
+    ctx.stroke();
+  }
+
+  plot(x => x, '#00e5ff');        // linear
+  plot(x => x*x, '#ff6b35');      // quadratic
+  plot(x => Math.abs(x), '#22d3a0'); // absolute value
+
+  // Legend
+  ctx.font = '11px DM Sans';
+  ctx.fillStyle = '#00e5ff'; ctx.fillText('y = x', 14, 18);
+  ctx.fillStyle = '#ff6b35'; ctx.fillText('y = x²', 14, 34);
+  ctx.fillStyle = '#22d3a0'; ctx.fillText('y = |x|', 14, 50);
+}
+
+// ─────────────────────────────────────────────
+// GRAPH: Parabola 2x²-3x-5
+// ─────────────────────────────────────────────
+function drawParabola() {
+  const canvas = document.getElementById('graphParabola');
+  if (!canvas) return;
+  const ctx = canvas.getContext('2d');
+  const W = canvas.width, H = canvas.height;
+  const cx = W/2+40, cy = H/2+40, scale = 38;
+
+  ctx.clearRect(0,0,W,H);
+  ctx.strokeStyle = '#1e2d45'; ctx.lineWidth = 1;
+  for (let i = -5; i <= 5; i++) {
+    ctx.beginPath(); ctx.moveTo(cx+i*scale,0); ctx.lineTo(cx+i*scale,H); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(0,cy+i*scale); ctx.lineTo(W,cy+i*scale); ctx.stroke();
+  }
+  ctx.strokeStyle = '#64748b'; ctx.lineWidth = 1.5;
+  ctx.beginPath(); ctx.moveTo(0,cy); ctx.lineTo(W,cy); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(cx,0); ctx.lineTo(cx,H); ctx.stroke();
+
+  // Parabola
+  ctx.strokeStyle = '#ff6b35'; ctx.lineWidth = 2.5;
+  ctx.beginPath();
+  let first = true;
+  for (let px = 0; px < W; px++) {
+    const x = (px - cx) / scale;
+    const y = 2*x*x - 3*x - 5;
+    const py = cy - y * scale;
+    if (py > -50 && py < H+50) {
+      if (first) { ctx.moveTo(px, py); first = false; } else ctx.lineTo(px, py);
+    } else first = true;
+  }
+  ctx.stroke();
+
+  // Roots
+  function dot(x,y,color,label) {
+    const px = cx + x*scale, py = cy - y*scale;
+    ctx.beginPath(); ctx.arc(px, py, 5, 0, 2*Math.PI);
+    ctx.fillStyle = color; ctx.fill();
+    ctx.fillStyle = color; ctx.font = '11px Space Mono';
+    ctx.fillText(label, px+8, py-6);
+  }
+  dot(-1, 0, '#22d3a0', 'x=−1');
+  dot(2.5, 0, '#22d3a0', 'x=5/2');
+  dot(0.75, -49/8, '#00e5ff', 'vertex');
+}
+
+// ─────────────────────────────────────────────
+// GRAPH: Exp & Log
+// ─────────────────────────────────────────────
+function drawExpLog() {
+  const canvas = document.getElementById('graphExpLog');
+  if (!canvas) return;
+  const ctx = canvas.getContext('2d');
+  const W = canvas.width, H = canvas.height;
+  const cx = W/2-40, cy = H/2+20, scale = 34;
+
+  ctx.clearRect(0,0,W,H);
+  ctx.strokeStyle = '#1e2d45'; ctx.lineWidth = 1;
+  for (let i = -6; i <= 6; i++) {
+    ctx.beginPath(); ctx.moveTo(cx+i*scale,0); ctx.lineTo(cx+i*scale,H); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(0,cy+i*scale); ctx.lineTo(W,cy+i*scale); ctx.stroke();
+  }
+  ctx.strokeStyle = '#64748b'; ctx.lineWidth = 1.5;
+  ctx.beginPath(); ctx.moveTo(0,cy); ctx.lineTo(W,cy); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(cx,0); ctx.lineTo(cx,H); ctx.stroke();
+
+  function plot(fn, color) {
+    ctx.strokeStyle = color; ctx.lineWidth = 2.2;
+    ctx.beginPath(); let first = true;
+    for (let px = 0; px < W; px++) {
+      const x = (px - cx) / scale;
+      const y = fn(x);
+      if (y === null || isNaN(y)) { first = true; continue; }
+      const py = cy - y * scale;
+      if (py > -100 && py < H+100) {
+        if (first) { ctx.moveTo(px, py); first = false; } else ctx.lineTo(px, py);
+      } else first = true;
+    }
+    ctx.stroke();
+  }
+
+  // y=x dashed
+  ctx.strokeStyle = '#2d3d55'; ctx.lineWidth = 1; ctx.setLineDash([4,4]);
+  ctx.beginPath(); ctx.moveTo(0, H); ctx.lineTo(W, 0); ctx.stroke();
+  ctx.setLineDash([]);
+
+  plot(x => Math.exp(x), '#00e5ff');
+  plot(x => x > 0 ? Math.log(x) : null, '#ff6b35');
+
+  ctx.font = '11px DM Sans';
+  ctx.fillStyle = '#00e5ff'; ctx.fillText('y = eˣ', W-70, 28);
+  ctx.fillStyle = '#ff6b35'; ctx.fillText('y = ln(x)', W-80, 48);
+}
+
+// ─────────────────────────────────────────────
+// GRAPH: Conics
+// ─────────────────────────────────────────────
+function drawConics() {
+  const canvas = document.getElementById('graphConics');
+  if (!canvas) return;
+  const ctx = canvas.getContext('2d');
+  const W = canvas.width, H = canvas.height;
+  const cx = W/2, cy = H/2 + 20, scale = 38;
+
+  ctx.clearRect(0,0,W,H);
+  ctx.strokeStyle = '#1e2d45'; ctx.lineWidth = 1;
+  for (let i = -6; i <= 6; i++) {
+    ctx.beginPath(); ctx.moveTo(cx+i*scale,0); ctx.lineTo(cx+i*scale,H); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(0,cy+i*scale); ctx.lineTo(W,cy+i*scale); ctx.stroke();
+  }
+  ctx.strokeStyle = '#64748b'; ctx.lineWidth = 1.5;
+  ctx.beginPath(); ctx.moveTo(0,cy); ctx.lineTo(W,cy); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(cx,0); ctx.lineTo(cx,H); ctx.stroke();
+
+  // Circle r=2
+  ctx.beginPath(); ctx.arc(cx, cy, 2*scale, 0, 2*Math.PI);
+  ctx.strokeStyle = '#00e5ff'; ctx.lineWidth = 2.2; ctx.stroke();
+
+  // Ellipse a=3, b=1.5
+  ctx.beginPath();
+  ctx.ellipse(cx, cy, 3*scale, 1.5*scale, 0, 0, 2*Math.PI);
+  ctx.strokeStyle = '#ff6b35'; ctx.lineWidth = 2.2; ctx.stroke();
+
+  // Parabola y = 0.3x²
+  ctx.strokeStyle = '#22d3a0'; ctx.lineWidth = 2.2;
+  ctx.beginPath(); let first = true;
+  for (let px = 0; px < W; px++) {
+    const x = (px - cx) / scale;
+    const y = 0.3 * x * x - 2.5;
+    const py = cy - y * scale;
+    if (py > 0 && py < H) {
+      if (first) { ctx.moveTo(px, py); first = false; } else ctx.lineTo(px, py);
+    } else first = true;
+  }
+  ctx.stroke();
+
+  ctx.font = '11px DM Sans';
+  ctx.fillStyle = '#00e5ff'; ctx.fillText('Circle: x²+y²=4', 14, 20);
+  ctx.fillStyle = '#ff6b35'; ctx.fillText('Ellipse: x²/9+y²/2.25=1', 14, 38);
+  ctx.fillStyle = '#22d3a0'; ctx.fillText('Parabola: y=0.3x²−2.5', 14, 56);
+}
+
+// ─────────────────────────────────────────────
+// CONCEPT MAP
+// ─────────────────────────────────────────────
+function drawConceptMap() {
+  const canvas = document.getElementById('concept-map-canvas');
+  if (!canvas) return;
+  canvas.width = canvas.parentElement.offsetWidth || 700;
+  canvas.height = 380;
+  const ctx = canvas.getContext('2d');
+  const W = canvas.width, H = canvas.height;
+  ctx.clearRect(0,0,W,H);
+
+  const nodes = [
+    { id: 'alg', label: 'Basic Algebra', x: 0.5, y: 0.07, color: '#22d3a0', r: 38 },
+    { id: 'lin', label: 'Linear Eqs', x: 0.2, y: 0.25, color: '#22d3a0', r: 32 },
+    { id: 'poly', label: 'Polynomials', x: 0.5, y: 0.25, color: '#22d3a0', r: 32 },
+    { id: 'fn', label: 'Functions', x: 0.8, y: 0.25, color: '#22d3a0', r: 32 },
+    { id: 'quad', label: 'Quadratics', x: 0.25, y: 0.5, color: '#ff6b35', r: 34 },
+    { id: 'rat', label: 'Rationals', x: 0.5, y: 0.5, color: '#ff6b35', r: 30 },
+    { id: 'exp', label: 'Exp & Log', x: 0.75, y: 0.5, color: '#ff6b35', r: 30 },
+    { id: 'geo', label: 'Analytic Geo', x: 0.25, y: 0.75, color: '#a78bfa', r: 32 },
+    { id: 'mat', label: 'Matrices', x: 0.55, y: 0.75, color: '#a78bfa', r: 30 },
+    { id: 'vec', label: 'Vectors', x: 0.8, y: 0.75, color: '#a78bfa', r: 28 },
+    { id: 'calc', label: 'Calculus ↗', x: 0.5, y: 0.95, color: '#00e5ff', r: 36 },
+  ];
+
+  const edges = [
+    ['alg','lin'],['alg','poly'],['alg','fn'],
+    ['poly','quad'],['fn','rat'],['fn','exp'],
+    ['quad','geo'],['rat','calc'],['exp','calc'],
+    ['lin','mat'],['mat','calc'],['fn','vec'],['vec','calc'],
+  ];
+
+  function nx(n) { return n.x * W; }
+  function ny(n) { return n.y * H; }
+  function getNode(id) { return nodes.find(n => n.id === id); }
+
+  // Draw edges
+  ctx.strokeStyle = '#1e3050'; ctx.lineWidth = 1.5;
+  edges.forEach(([a, b]) => {
+    const na = getNode(a), nb = getNode(b);
+    ctx.beginPath();
+    ctx.moveTo(nx(na), ny(na));
+    ctx.lineTo(nx(nb), ny(nb));
+    ctx.stroke();
+  });
+
+  // Draw nodes
+  nodes.forEach(n => {
+    const x = nx(n), y = ny(n);
+    ctx.beginPath(); ctx.arc(x, y, n.r, 0, 2*Math.PI);
+    ctx.fillStyle = n.color + '18'; ctx.fill();
+    ctx.strokeStyle = n.color; ctx.lineWidth = 2; ctx.stroke();
+    ctx.fillStyle = n.color;
+    ctx.font = `bold 11px Syne, sans-serif`;
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillText(n.label, x, y);
+  });
+}
+
+// ─────────────────────────────────────────────
+// QUIZ DATA
+// ─────────────────────────────────────────────
+const quizData = [
+  {
+    q: 'Simplify: 2³ × 2⁻¹',
+    opts: ['4', '2', '8', '1/2'],
+    ans: 0,
+    exp: '2³ × 2⁻¹ = 2^(3−1) = 2² = 4. When multiplying same base, add exponents.'
+  },
+  {
+    q: 'Factor: x² − 9',
+    opts: ['(x−3)(x−3)', '(x+3)(x+3)', '(x+3)(x−3)', 'Cannot factor'],
+    ans: 2,
+    exp: 'Difference of squares: a² − b² = (a+b)(a−b). Here a=x, b=3.'
+  },
+  {
+    q: 'Solve: 2x + 5 = 13',
+    opts: ['x = 3', 'x = 4', 'x = 9', 'x = 6'],
+    ans: 1,
+    exp: '2x = 13 − 5 = 8. x = 4.'
+  },
+  {
+    q: 'What is the vertex of y = (x − 3)² + 2?',
+    opts: ['(3, 2)', '(−3, 2)', '(3, −2)', '(2, 3)'],
+    ans: 0,
+    exp: 'Vertex form y = a(x−h)²+k has vertex (h,k). Here h=3, k=2.'
+  },
+  {
+    q: 'Simplify: (x²−4)/(x+2)',
+    opts: ['x−2', 'x+2', 'x²−2', '(x−2)/(x+2)'],
+    ans: 0,
+    exp: 'Factor numerator: (x+2)(x−2). Cancel (x+2). Result: x−2, where x≠−2.'
+  },
+  {
+    q: 'What is log₂(32)?',
+    opts: ['4', '5', '6', '16'],
+    ans: 1,
+    exp: '2⁵ = 32, so log₂(32) = 5.'
+  },
+  {
+    q: 'The discriminant b²−4ac = 0 means the quadratic has:',
+    opts: ['Two distinct real roots', 'One repeated real root', 'Two complex roots', 'No solution'],
+    ans: 1,
+    exp: 'When the discriminant equals zero, the parabola just touches the x-axis at one point (a double root).'
+  },
+  {
+    q: 'Vectors u = ⟨1, 2⟩ and v = ⟨3, −1⟩. What is u · v?',
+    opts: ['1', '−1', '5', '7'],
+    ans: 0,
+    exp: 'Dot product: (1)(3) + (2)(−1) = 3 − 2 = 1.'
+  },
+  {
+    q: 'What is i³ where i = √(−1)?',
+    opts: ['i', '−i', '1', '−1'],
+    ans: 1,
+    exp: 'i¹=i, i²=−1, i³=i²·i=(−1)·i=−i.'
+  },
+  {
+    q: 'Solve the system: x+y=5, x−y=1',
+    opts: ['x=3, y=2', 'x=2, y=3', 'x=4, y=1', 'x=1, y=4'],
+    ans: 0,
+    exp: 'Add equations: 2x=6 → x=3. Substitute: 3+y=5 → y=2.'
+  }
+];
+
+function buildQuiz() {
+  const container = document.getElementById('quiz-container');
+  quizData.forEach((q, qi) => {
+    const card = document.createElement('div');
+    card.className = 'quiz-card';
+    card.innerHTML = `<div class="quiz-q"><span>Q${qi+1}</span>${q.q}</div>
+      <div class="quiz-options">${q.opts.map((o,i)=>`<div class="quiz-option" data-qi="${qi}" data-i="${i}">${o}</div>`).join('')}</div>
+      <div class="quiz-explain" id="exp-${qi}">${q.exp}</div>`;
+    container.appendChild(card);
+  });
+
+  let answered = 0, correct = 0;
+  document.querySelectorAll('.quiz-option').forEach(el => {
+    el.addEventListener('click', function() {
+      const qi = +this.dataset.qi, i = +this.dataset.i;
+      const siblings = document.querySelectorAll(`[data-qi="${qi}"]`);
+      if ([...siblings].some(s => s.classList.contains('correct') || s.classList.contains('wrong'))) return;
+      if (i === quizData[qi].ans) { this.classList.add('correct'); correct++; }
+      else { this.classList.add('wrong'); siblings[quizData[qi].ans].classList.add('correct'); }
+      document.getElementById('exp-'+qi).style.display = 'block';
+      answered++;
+      if (answered === quizData.length) {
+        const sc = document.getElementById('quiz-score');
+        sc.style.display = 'block';
+        sc.textContent = `Score: ${correct}/${quizData.length} (${Math.round(correct/quizData.length*100)}%) — ${correct===quizData.length?'Perfect!':correct>=7?'Great work!':correct>=5?'Keep studying!':'Review the material and try again.'}`;
+      }
+    });
+  });
+}
+
+// ─────────────────────────────────────────────
+// FLASHCARDS
+// ─────────────────────────────────────────────
+const flashData = [
+  { front: 'Quadratic Formula', back: 'x = (−b ± √(b²−4ac)) / 2a' },
+  { front: 'Difference of Squares', back: 'a² − b² = (a+b)(a−b)' },
+  { front: 'log_b(mn)', back: 'log_b(m) + log_b(n)\n(Product Rule)' },
+  { front: 'Factor Theorem', back: '(x−a) is a factor of p(x)\n⟺ p(a) = 0' },
+  { front: 'i² = ?', back: 'i² = −1\n(definition of imaginary unit)' },
+  { front: 'Dot Product u·v', back: 'u₁v₁ + u₂v₂\n= |u||v|cosθ' },
+  { front: 'Completing the Square', back: 'x² + bx = (x + b/2)² − (b/2)²' },
+  { front: 'Partial Fractions', back: 'Decompose P(x)/Q(x) into\nsum of simple fractions\n(used in integration)' },
+  { front: 'Vertex of Parabola', back: 'x = −b/(2a)\nfrom ax²+bx+c form' },
+  { front: 'Direct Variation', back: 'y = kx\n(y varies directly with x)' },
+  { front: 'Change of Base', back: 'log_b(x) = ln(x)/ln(b)' },
+  { front: 'Perfect Square Trinomial', back: '(a+b)² = a²+2ab+b²\n(a−b)² = a²−2ab+b²' },
+];
+
+function buildFlashcards() {
+  const grid = document.getElementById('flashcard-grid');
+  flashData.forEach(f => {
+    const card = document.createElement('div');
+    card.className = 'flashcard';
+    card.innerHTML = `<div class="flashcard-inner">
+      <div class="flashcard-front"><small>Term / Formula</small>${f.front}</div>
+      <div class="flashcard-back" style="white-space:pre-line">${f.back}</div>
+    </div>`;
+    card.addEventListener('click', () => card.classList.toggle('flipped'));
+    grid.appendChild(card);
+  });
+}
+
+// ─────────────────────────────────────────────
+// INIT
+// ─────────────────────────────────────────────
+window.addEventListener('DOMContentLoaded', () => {
+  drawFunctions();
+  drawParabola();
+  drawExpLog();
+  drawConics();
+  drawConceptMap();
+  buildQuiz();
+  buildFlashcards();
+});
+
+window.addEventListener('resize', drawConceptMap);
+</script>
+</body>
+</html>
